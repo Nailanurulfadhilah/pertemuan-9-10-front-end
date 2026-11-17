@@ -50,12 +50,12 @@ class Produk_controller extends CI_Controller
             'deskripsi'   => ucfirst($this->input->post('deskripsi_produk'))
         ];
         
-        // simpan dan return id_produk yang disimpan
+        
         $id_produk = $this->produk_model->tambah($data);
         
-        // simpan data, trus lakukan upload gambar berdasarkan id produk
+        
         $count = count($_FILES['gambar_produk']['name']);
-        if ($count > 0) { // jika ada gambar upload
+        if ($count > 0) { 
             $this->_produk_gambar_upload($count, $id_produk);
         }
         
@@ -97,7 +97,7 @@ class Produk_controller extends CI_Controller
                         'nama_gambar' => $uploadData['file_name'],
                         'produk_id'   => $id_produk
                     ];
-                    // PERBAIKAN: gunakan 'tambah' sesuai nama method di model
+                    
                     $this->produk_gambar_model->tambah($data_gambar);
                 }
             }
@@ -106,7 +106,7 @@ class Produk_controller extends CI_Controller
 
     public function ubah_produk($id)
     {
-        // check dulu apakah id dengan produk ada?
+        
         $produk = $this->produk_model->get_by_id($id);
         if ($produk) {
             $this->form_validation->set_rules('nama_produk', 'Nama produk', 'required');
@@ -119,7 +119,7 @@ class Produk_controller extends CI_Controller
                 $data['produk'] = $produk;
                 $data['list_kategori'] = $this->produk_kategori_model->get_all();
                 
-                // PERBAIKAN: Ambil data gambar dari controller, jangan panggil model langsung di view
+                
                 $data['list_gambar'] = $this->produk_gambar_model->get_by_produk_id($id);
                 
                 $this->load->view('administrator/templates/header', $data);
@@ -155,7 +155,7 @@ class Produk_controller extends CI_Controller
     
     $ubah = $this->produk_model->ubah($data, $id);
     
-    // Upload gambar baru jika ada
+    
     $count = count($_FILES['gambar_produk']['name']);
     $gambar_upload_sukses = false;
     if ($count > 0) {
@@ -163,7 +163,7 @@ class Produk_controller extends CI_Controller
         $gambar_upload_sukses = true;
     }
     
-    // Sukses jika: data berubah ATAU gambar berhasil diupload
+    
     if ($ubah || $gambar_upload_sukses) {
         $this->session->set_flashdata('message', '
             <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
@@ -194,26 +194,26 @@ class Produk_controller extends CI_Controller
 
     public function hapus_produk($id)
     {
-        // check apakah ada produk
+        
         $produk = $this->produk_model->get_by_id($id);
         if ($produk) {
-            // ambil data gambar
+            
             $list_gambar = $this->produk_gambar_model->get_by_produk_id($id);
             foreach ($list_gambar as $gambar) {
                 $id_gambar = $gambar['id_gambar'];
                 $nama_gambar = $gambar['nama_gambar'];
                 
-                // hapus gambar di database
+                
                 $this->produk_gambar_model->hapus($id_gambar);
                 
-                // hapus gambar di file server
+                
                 $file_path = './uploads/produk/' . $nama_gambar;
                 if (file_exists($file_path)) {
                     unlink($file_path);
                 }
             }
             
-            // hapus produk
+            
             $this->produk_model->hapus($id);
             
             $this->session->set_flashdata('message', '
@@ -245,17 +245,17 @@ class Produk_controller extends CI_Controller
     }
         public function hapus_gambar($id_gambar, $id_produk)
     {
-        // Ambil data gambar
+        
         $list_gambar = $this->produk_gambar_model->get_by_produk_id($id_produk);
         
         foreach ($list_gambar as $gambar) {
             if ($gambar['id_gambar'] == $id_gambar) {
                 $nama_gambar = $gambar['nama_gambar'];
                 
-                // Hapus dari database
+                
                 $this->produk_gambar_model->hapus($id_gambar);
                 
-                // Hapus file dari folder
+                
                 $file_path = './uploads/produk/' . $nama_gambar;
                 if (file_exists($file_path)) {
                     unlink($file_path);

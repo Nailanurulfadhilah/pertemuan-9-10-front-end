@@ -71,7 +71,7 @@ class Kategori_controller extends CI_Controller
 
     public function hapus_kategori($id)
     {
-        // check apakah ada kategori
+        
         $kategori = $this->produk_kategori_model->get_by_id($id);
         if ($kategori) {
             $hapus = $this->produk_kategori_model->hapus($id);
@@ -119,7 +119,7 @@ class Kategori_controller extends CI_Controller
 
     public function ubah_kategori($id)
     {
-        // check dulu apakah id dengan kategori ada:
+        
         $kategori = $this->produk_kategori_model->get_by_id($id);
         if ($kategori) {
             $this->form_validation->set_rules('nama_kategori', 'Nama Kategori', 'required');
